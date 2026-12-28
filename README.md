@@ -9,4 +9,4 @@ Website ôn tập Toán THPT trực tuyến (chạy tĩnh hoàn toàn trên trì
 - Trang **Quản trị GV** (mã PIN mặc định: `2026`) có thống kê phổ điểm, quản lý ngân hàng câu hỏi và **xuất Excel (`.xlsx`)** thực tế
 
 ## Đường dẫn truy cập
-`https://rianhdm-design.github.io/on-tap-toan-thpt/`
+`https://rianhdm-design.github.io/truong-th-thcs-va-thpt-ha-long/`
