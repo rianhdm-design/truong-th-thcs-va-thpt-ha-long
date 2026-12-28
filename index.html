@@ -854,9 +854,19 @@
          3. DEFAULT DATA (Classes, Roster, Exams & Questions, Sample Results)
          ===================================================================== */
       const STORAGE_KEYS = {
-        exams: "toan_thpt_exams_v1",
-        results: "toan_thpt_results_v1",
-        pin: "toan_thpt_teacher_pin_v1"
+        exams: "toan_thpt_exams_v2",
+        results: "toan_thpt_results_v2",
+        pin: "toan_thpt_teacher_pin_v1",
+        sheetId: "toan_thpt_sheet_id_v1"
+      };
+
+      const DEFAULT_SHEET_ID = "1Y1MXM7-dHylUJS-hvtOio5CS7w1Q2f6t0rEzTblButQ";
+      const DEFAULT_SHEET_TAB = "NganHangDe";
+
+      const QUESTION_TYPE_LABELS = {
+        TN_1_LC: "Phần I · TN 1 lựa chọn",
+        TN_DS: "Phần II · Đúng – Sai",
+        TN_TLN: "Phần III · Trả lời ngắn"
       };
 
       const CLASSES_BY_GRADE = {
@@ -876,6 +886,92 @@
       };
 
       const DEFAULT_EXAMS = [
+        {
+          id: "DE12-01",
+          grade: "12",
+          title: "Ôn tập Hàm số & Tích phân – Mẫu 3 phần",
+          durationMin: 20,
+          description: "Đề mẫu chuẩn GDPT 2018 gồm cả 3 phần: Trắc nghiệm 1 lựa chọn, Đúng – Sai và Trả lời ngắn.",
+          source: "built-in",
+          questions: [
+            {
+              id: "TO12-001",
+              type: "TN_1_LC",
+              topic: "Tính đơn điệu",
+              level: "Nhận biết",
+              points: 0.25,
+              text: "Cho hàm số $y = x^3 - 3x^2 + 2$. Hàm số nghịch biến trên khoảng nào dưới đây?",
+              options: ["$(0; 2)$", "$(-\\infty; 0)$", "$(2; +\\infty)$", "$(-2; 0)$"],
+              correct: 0,
+              solution: "Ta có $y' = 3x^2 - 6x = 3x(x - 2)$. Cho $y' < 0 \\Leftrightarrow 0 < x < 2$."
+            },
+            {
+              id: "TO12-002",
+              type: "TN_1_LC",
+              topic: "Tiệm cận",
+              level: "Nhận biết",
+              points: 0.25,
+              text: "Đồ thị hàm số $y = \\frac{2x - 1}{x + 3}$ có tiệm cận đứng và tiệm cận ngang lần lượt là:",
+              options: ["$x = -3;\\; y = 2$", "$x = 3;\\; y = 2$", "$x = -3;\\; y = -1$", "$x = 2;\\; y = -3$"],
+              correct: 0,
+              solution: "Mẫu $x+3=0 \\Rightarrow x=-3$ là TCĐ; $\\lim_{x\\to\\pm\\infty} y = 2$ nên $y=2$ là TCN."
+            },
+            {
+              id: "TO12-DS01",
+              type: "TN_DS",
+              topic: "Khảo sát hàm số",
+              level: "Thông hiểu",
+              points: 1,
+              text: "Cho hàm số $y = f(x) = x^3 - 3x + 1$. Xét tính đúng hoặc sai của các mệnh đề sau:",
+              options: [
+                "Đạo hàm của hàm số là $f'(x) = 3x^2 - 3$.",
+                "Hàm số đồng biến trên khoảng $(-1; 1)$.",
+                "Giá trị cực đại của hàm số bằng $3$.",
+                "Đồ thị hàm số đi qua điểm $M(1; 0)$."
+              ],
+              correct: ["Đ", "S", "Đ", "S"],
+              solution: "a) Đúng: $f'(x)=3x^2-3$. b) Sai: trên $(-1;1)$ thì $f'(x)<0$ (nghịch biến). c) Đúng: $f(-1)=3$. d) Sai: $f(1)=-1 \\ne 0$."
+            },
+            {
+              id: "TO12-DS02",
+              type: "TN_DS",
+              topic: "Hình học Oxyz",
+              level: "Thông hiểu",
+              points: 1,
+              text: "Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 6 = 0$ và điểm $A(1; 2; 1)$.",
+              options: [
+                "Một vectơ pháp tuyến của $(P)$ là $\\vec{n} = (2; -1; 2)$.",
+                "Điểm $A(1; 2; 1)$ thuộc mặt phẳng $(P)$.",
+                "Khoảng cách từ gốc tọa độ $O$ đến $(P)$ bằng $2$.",
+                "Mặt phẳng $(P)$ song song với trục $Ox$."
+              ],
+              correct: ["Đ", "S", "Đ", "S"],
+              solution: "a) Đúng. b) Sai: $2(1)-2+2(1)-6 = -4 \\ne 0$. c) Đúng: $d(O,(P))=\\frac{|-6|}{\\sqrt{4+1+4}}=2$. d) Sai: hệ số $x$ là $2 \\ne 0$."
+            },
+            {
+              id: "TO12-TLN01",
+              type: "TN_TLN",
+              topic: "Tích phân",
+              level: "Thông hiểu",
+              points: 0.5,
+              text: "Tính giá trị của tích phân $I = \\int_0^2 3x^2 \\, dx$ (chỉ điền số).",
+              options: [],
+              correct: "8",
+              solution: "$I = \\left. x^3 \\right|_0^2 = 2^3 - 0^3 = 8$."
+            },
+            {
+              id: "TO12-TLN02",
+              type: "TN_TLN",
+              topic: "Khoảng cách Oxyz",
+              level: "Vận dụng",
+              points: 0.5,
+              text: "Trong không gian $Oxyz$, tính khoảng cách từ $M(1; 0; 2)$ đến mặt phẳng $(P): 2x - 2y + z + 5 = 0$.",
+              options: [],
+              correct: "3",
+              solution: "$d(M,(P)) = \\frac{|2\\cdot 1 - 2\\cdot 0 + 1\\cdot 2 + 5|}{\\sqrt{2^2+(-2)^2+1^2}} = \\frac{9}{3} = 3$."
+            }
+          ]
+        },
         {
           id: "de-12-hamso",
           grade: "12",
@@ -1284,6 +1380,9 @@
         exams: loadJson(STORAGE_KEYS.exams, DEFAULT_EXAMS),
         results: loadJson(STORAGE_KEYS.results, null),
         teacherPin: loadJson(STORAGE_KEYS.pin, "2026"),
+        sheetId: loadJson(STORAGE_KEYS.sheetId, DEFAULT_SHEET_ID),
+        sheetStatus: "idle", // idle | loading | synced | fallback
+        sheetMessage: "",
         adminUnlocked: false,
         adminTab: "results", // results | bank
 
@@ -1293,7 +1392,7 @@
           className: "12A7",
           studentId: "",
           studentName: "",
-          examId: "de-12-hamso"
+          examId: "DE12-01"
         },
 
         // Active exam session
@@ -1314,12 +1413,209 @@
         },
 
         // Question bank editor
-        bankExamId: "de-12-hamso"
+        bankExamId: "DE12-01",
+        newQType: "TN_1_LC"
       };
 
       if (!Array.isArray(state.results)) {
         state.results = SEED_RESULTS.slice();
         saveJson(STORAGE_KEYS.results, state.results);
+      }
+
+      /* =====================================================================
+         4B. 3-PART QUESTION HELPERS & GOOGLE SHEETS LIVE SYNC
+         ===================================================================== */
+      function getQType(q) {
+        if (q.type === "TN_DS" || q.type === "TN_TLN" || q.type === "TN_1_LC") return q.type;
+        if (Array.isArray(q.correct)) return "TN_DS";
+        if (typeof q.correct === "string") return "TN_TLN";
+        return "TN_1_LC";
+      }
+
+      function getQPoints(q) {
+        const t = getQType(q);
+        const p = Number(q.points);
+        if (Number.isFinite(p) && p > 0) return p;
+        return t === "TN_DS" ? 1 : t === "TN_TLN" ? 0.5 : 0.25;
+      }
+
+      function normalizeShortAnswer(v) {
+        return String(v == null ? "" : v).trim().replace(/\s+/g, "").replace(/,/g, ".").toLowerCase();
+      }
+
+      function normalizeDsArray(val) {
+        if (Array.isArray(val)) return val.map(x => String(x || "").trim().toUpperCase().startsWith("S") ? "S" : "Đ");
+        return String(val || "").split(/[,;|\s]+/).filter(Boolean).map(x => {
+          const u = x.toUpperCase();
+          return (u === "S" || u === "FALSE" || u === "F" || u === "0") ? "S" : "Đ";
+        });
+      }
+
+      function isQuestionAnswered(q, ans) {
+        const t = getQType(q);
+        if (t === "TN_1_LC") return ans !== undefined && ans !== null && ans !== "";
+        if (t === "TN_DS") return ans && typeof ans === "object" && [0, 1, 2, 3].every(i => ans[i] === "Đ" || ans[i] === "S");
+        if (t === "TN_TLN") return String(ans == null ? "" : ans).trim().length > 0;
+        return false;
+      }
+
+      function scoreQuestion(q, ans) {
+        const t = getQType(q);
+        const maxPts = getQPoints(q);
+        if (t === "TN_1_LC") {
+          const ok = ans === q.correct;
+          return { earned: ok ? maxPts : 0, max: maxPts, isFull: ok, status: ok ? "correct" : (ans === undefined ? "skipped" : "wrong") };
+        }
+        if (t === "TN_DS") {
+          const key = normalizeDsArray(q.correct);
+          const obj = (ans && typeof ans === "object") ? ans : {};
+          let hit = 0;
+          let any = false;
+          for (let i = 0; i < 4; i++) {
+            if (obj[i] === "Đ" || obj[i] === "S") {
+              any = true;
+              if (obj[i] === key[i]) hit++;
+            }
+          }
+          const ratioMap = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+          const earned = Number((maxPts * (ratioMap[hit] || 0)).toFixed(3));
+          return {
+            earned,
+            max: maxPts,
+            hit,
+            isFull: hit === 4,
+            status: !any ? "skipped" : hit === 4 ? "correct" : hit > 0 ? "partial" : "wrong"
+          };
+        }
+        // TN_TLN
+        const u = normalizeShortAnswer(ans);
+        const k = normalizeShortAnswer(q.correct);
+        if (!u) return { earned: 0, max: maxPts, isFull: false, status: "skipped" };
+        let ok = u === k;
+        if (!ok && /^-?\d+(\.\d+)?$/.test(u) && /^-?\d+(\.\d+)?$/.test(k)) {
+          ok = Math.abs(Number(u) - Number(k)) < 1e-6;
+        }
+        return { earned: ok ? maxPts : 0, max: maxPts, isFull: ok, status: ok ? "correct" : "wrong" };
+      }
+
+      function computeExamBreakdown(exam, answers) {
+        let p1 = 0, p1Max = 0, p2 = 0, p2Max = 0, p3 = 0, p3Max = 0;
+        let correctCount = 0;
+        for (const q of exam.questions) {
+          const t = getQType(q);
+          const sc = scoreQuestion(q, answers[q.id]);
+          if (sc.isFull) correctCount++;
+          if (t === "TN_1_LC") { p1 += sc.earned; p1Max += sc.max; }
+          else if (t === "TN_DS") { p2 += sc.earned; p2Max += sc.max; }
+          else { p3 += sc.earned; p3Max += sc.max; }
+        }
+        const rawTotal = Number((p1 + p2 + p3).toFixed(2));
+        const rawMax = Number((p1Max + p2Max + p3Max).toFixed(2));
+        const score10 = rawMax > 0 ? Number(((rawTotal / rawMax) * 10).toFixed(2)) : 0;
+        return {
+          p1: Number(p1.toFixed(2)),
+          p1Max: Number(p1Max.toFixed(2)),
+          p2: Number(p2.toFixed(2)),
+          p2Max: Number(p2Max.toFixed(2)),
+          p3: Number(p3.toFixed(2)),
+          p3Max: Number(p3Max.toFixed(2)),
+          rawTotal,
+          rawMax,
+          score10,
+          correctCount,
+          totalQuestions: exam.questions.length
+        };
+      }
+
+      function parseSheetType(raw) {
+        const s = String(raw || "").trim().toUpperCase();
+        if (s.includes("DS") || s.includes("ĐÚNG") || s.includes("DUNG")) return "TN_DS";
+        if (s.includes("TLN") || s.includes("NGẮN") || s.includes("NGAN") || s.includes("SHORT")) return "TN_TLN";
+        return "TN_1_LC";
+      }
+
+      async function syncExamsFromGoogleSheet(manual) {
+        const sheetId = (state.sheetId || DEFAULT_SHEET_ID).trim();
+        if (!sheetId) return;
+        state.sheetStatus = "loading";
+        state.sheetMessage = "Đang tải đề từ Google Sheet…";
+        if (manual) render();
+        try {
+          const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DEFAULT_SHEET_TAB)}`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          const jsonStr = text.replace(/^[^{]*\(/, "").replace(/\);?\s*$/, "");
+          const payload = JSON.parse(jsonStr);
+          const rows = (payload && payload.table && payload.table.rows) || [];
+          const examMap = new Map();
+
+          for (const row of rows) {
+            const cells = (row.c || []).map(c => (c && c.v != null ? String(c.v).trim() : ""));
+            const qId = cells[0], grade = cells[1], examCode = cells[2], examTitle = cells[3];
+            const durMin = Number(cells[4]) || 20;
+            const qType = parseSheetType(cells[5]);
+            const topic = cells[6] || "Tổng hợp";
+            const level = cells[7] || "Thông hiểu";
+            const qText = cells[8];
+            if (!examCode || !qText || qId.toLowerCase() === "mã câu") continue;
+
+            const opts = [cells[9], cells[10], cells[11], cells[12]].filter((_, i) => qType !== "TN_TLN");
+            const rawAns = cells[13] || "";
+            const solution = cells[14] || "";
+            const pts = Number(String(cells[15] || "").replace(",", ".")) || (qType === "TN_DS" ? 1 : qType === "TN_TLN" ? 0.5 : 0.25);
+
+            let correct;
+            if (qType === "TN_1_LC") {
+              const ch = rawAns.toUpperCase().charAt(0);
+              const idx = ["A", "B", "C", "D"].indexOf(ch);
+              correct = idx >= 0 ? idx : 0;
+            } else if (qType === "TN_DS") {
+              correct = normalizeDsArray(rawAns);
+              while (correct.length < 4) correct.push("Đ");
+            } else {
+              correct = rawAns.trim();
+            }
+
+            if (!examMap.has(examCode)) {
+              examMap.set(examCode, {
+                id: examCode,
+                grade: ["10", "11", "12"].includes(grade) ? grade : "12",
+                title: examTitle || examCode,
+                durationMin: durMin,
+                description: "Đồng bộ trực tiếp từ Google Sheet (Ngân hàng đề chung của trường).",
+                source: "sheet",
+                questions: []
+              });
+            }
+            examMap.get(examCode).questions.push({
+              id: qId || `${examCode}-${examMap.get(examCode).questions.length + 1}`,
+              type: qType,
+              topic,
+              level,
+              points: pts,
+              text: qText,
+              options: qType === "TN_TLN" ? [] : opts.map(o => o || "—"),
+              correct,
+              solution
+            });
+          }
+
+          if (examMap.size === 0) throw new Error("Không tìm thấy dòng câu hỏi hợp lệ trong tab NganHangDe.");
+          const sheetExams = [...examMap.values()];
+          const keepLocal = DEFAULT_EXAMS.filter(e => !examMap.has(e.id));
+          state.exams = [...sheetExams, ...keepLocal];
+          saveJson(STORAGE_KEYS.exams, state.exams);
+          state.sheetStatus = "synced";
+          state.sheetMessage = `Đã đồng bộ ${sheetExams.length} đề từ Google Sheet (${sheetExams.reduce((a, e) => a + e.questions.length, 0)} câu).`;
+          if (manual) showToast(state.sheetMessage, "success");
+          render();
+        } catch (err) {
+          state.sheetStatus = "fallback";
+          state.sheetMessage = "Đang dùng đề mẫu tích hợp sẵn (bật chia sẻ 'Bất kỳ ai có liên kết đều xem được' trên Google Sheet để tự động đồng bộ).";
+          if (manual) showToast("Chưa đọc được Google Sheet — kiểm tra quyền xem công khai.", "warning");
+          render();
+        }
       }
 
       /* =====================================================================
@@ -1655,13 +1951,82 @@
         const ex = s.exam;
         const totalQ = ex.questions.length;
         const q = ex.questions[s.currentIndex];
-        const answeredCount = Object.keys(s.answers).length;
+        const qType = getQType(q);
+        const qPts = getQPoints(q);
+        const answeredCount = ex.questions.filter(item => isQuestionAnswered(item, s.answers[item.id])).length;
         const pct = totalQ ? Math.round((answeredCount / totalQ) * 100) : 0;
         const timerCls = s.remainingSec <= 60
           ? "text-[var(--error)]"
           : s.remainingSec <= 180
           ? "text-[var(--warning)]"
           : "text-[var(--foreground)]";
+
+        let answerAreaHtml = "";
+        if (qType === "TN_1_LC") {
+          answerAreaHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const picked = s.answers[q.id] === idx;
+                return `
+                  <button type="button" data-opt="${idx}" class="option-card text-left p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer ${
+                    picked
+                      ? "border-[var(--primary)] bg-[var(--primary)]/10"
+                      : "border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]/60"
+                  }">
+                    <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
+                      picked
+                        ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                        : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+                    }">${letter}</span>
+                    <span class="text-sm sm:text-[15px] leading-snug pt-0.5 min-w-0 break-words">${renderMathText(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else if (qType === "TN_DS") {
+          const curObj = (s.answers[q.id] && typeof s.answers[q.id] === "object") ? s.answers[q.id] : {};
+          answerAreaHtml = `
+            <div class="space-y-2.5">
+              <div class="text-xs text-[var(--muted-foreground)] bg-[var(--secondary)]/60 rounded-lg px-3 py-2">
+                Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng mệnh đề a, b, c, d. Thang điểm GDPT 2018: 1 ý đúng = 0,1 · 2 ý = 0,25 · 3 ý = 0,5 · 4 ý = 1,0 (× hệ số điểm câu).
+              </div>
+              ${q.options.map((stmt, idx) => {
+                const letter = String.fromCharCode(97 + idx);
+                const val = curObj[idx];
+                return `
+                  <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-sm sm:text-[15px] leading-snug min-w-0 break-words">
+                      <span class="font-bold text-[var(--primary)] mr-1.5">${letter})</span>${renderMathText(stmt)}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-ds-idx="${idx}" data-ds-val="Đ" class="ds-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                        val === "Đ"
+                          ? "bg-[var(--success)] text-white border-[var(--success)]"
+                          : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+                      }">Đúng</button>
+                      <button type="button" data-ds-idx="${idx}" data-ds-val="S" class="ds-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                        val === "S"
+                          ? "bg-[var(--error)] text-white border-[var(--error)]"
+                          : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+                      }">Sai</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          const curVal = s.answers[q.id] == null ? "" : String(s.answers[q.id]);
+          answerAreaHtml = `
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <label for="inp-tln" class="block text-xs font-medium text-[var(--muted-foreground)]">Nhập kết quả trả lời ngắn (hỗ trợ số nguyên, số âm hoặc số thập phân dùng dấu . hoặc ,)</label>
+              <input id="inp-tln" type="text" inputmode="decimal" value="${escHtml(curVal)}" placeholder="VD: 8 hoặc -2.5"
+                class="w-full sm:w-64 h-11 px-3.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base font-mono font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+          `;
+        }
 
         root.innerHTML = `
           <div class="space-y-4">
@@ -1673,7 +2038,7 @@
                   <span class="text-sm font-semibold truncate">${escHtml(s.studentName)}</span>
                   <span class="text-xs text-[var(--muted-foreground)]">Lớp ${escHtml(s.className)}</span>
                 </div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${escHtml(ex.title)} · Đã trả lời <strong class="text-[var(--foreground)] tabular-nums">${answeredCount}/${totalQ}</strong></div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${escHtml(ex.title)} · Hoàn thành <strong class="text-[var(--foreground)] tabular-nums">${answeredCount}/${totalQ}</strong></div>
               </div>
 
               <div class="flex items-center gap-3 shrink-0">
@@ -1695,10 +2060,11 @@
               <!-- Question Card -->
               <section class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-semibold">Câu ${s.currentIndex + 1} / ${totalQ}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--primary)] text-xs font-medium">${QUESTION_TYPE_LABELS[qType]}</span>
                     <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs">${escHtml(q.topic)}</span>
-                    <span class="text-xs text-[var(--muted-foreground)]">${escHtml(q.level)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">${escHtml(q.level)} · ${qPts}đ</span>
                   </div>
                   <button id="btn-flag-q" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer ${
                     s.flagged[q.id]
@@ -1714,27 +2080,8 @@
                   ${renderMathText(q.text)}
                 </div>
 
-                <!-- Options -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  ${q.options.map((opt, idx) => {
-                    const letter = String.fromCharCode(65 + idx);
-                    const picked = s.answers[q.id] === idx;
-                    return `
-                      <button type="button" data-opt="${idx}" class="option-card text-left p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer ${
-                        picked
-                          ? "border-[var(--primary)] bg-[var(--primary)]/10"
-                          : "border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]/60"
-                      }">
-                        <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
-                          picked
-                            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                            : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
-                        }">${letter}</span>
-                        <span class="text-sm sm:text-[15px] leading-snug pt-0.5 min-w-0 break-words">${renderMathText(opt)}</span>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
+                <!-- Answer Area (dynamic by question type) -->
+                ${answerAreaHtml}
 
                 <!-- Nav buttons -->
                 <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
@@ -1742,7 +2089,7 @@
                     ← Câu trước
                   </button>
                   <button id="btn-clear-q" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
-                    Bỏ chọn
+                    Xóa câu trả lời
                   </button>
                   <button id="btn-next-q" type="button" ${s.currentIndex === totalQ - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-medium disabled:opacity-40 hover:opacity-90 cursor-pointer disabled:cursor-not-allowed">
                     Câu tiếp →
@@ -1756,31 +2103,51 @@
                 <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-2">
                   ${ex.questions.map((item, idx) => {
                     const isCurrent = idx === s.currentIndex;
-                    const isAnswered = s.answers[item.id] !== undefined;
+                    const isAnswered = isQuestionAnswered(item, s.answers[item.id]);
                     const isFlagged = !!s.flagged[item.id];
                     let cls = "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]";
                     if (isAnswered) cls = "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]";
                     if (isFlagged) cls = "bg-[var(--warning)]/20 text-[var(--warning)] border-[var(--warning)]";
                     if (isCurrent) cls += " ring-2 ring-offset-1 ring-[var(--primary)]";
-                    return `<button type="button" data-jump="${idx}" class="h-9 rounded-lg border text-xs font-semibold tabular-nums cursor-pointer ${cls}">${idx + 1}</button>`;
+                    const tag = getQType(item) === "TN_DS" ? "Đ/S" : getQType(item) === "TN_TLN" ? "TL" : "";
+                    return `<button type="button" data-jump="${idx}" class="h-10 rounded-lg border text-xs font-semibold tabular-nums cursor-pointer flex flex-col items-center justify-center leading-tight ${cls}"><span>${idx + 1}</span>${tag ? `<span class="text-[9px] opacity-80">${tag}</span>` : ""}</button>`;
                   }).join("")}
                 </div>
                 <div class="pt-2 border-t border-[var(--border)] space-y-1.5 text-[11px] text-[var(--muted-foreground)]">
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[var(--primary)] inline-block"></span> Đã trả lời (${answeredCount})</div>
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[var(--primary)] inline-block"></span> Đã làm đủ (${answeredCount})</div>
                   <div class="flex items-center gap-2"><span class="w-3 h-3 rounded border border-[var(--warning)] bg-[var(--warning)]/20 inline-block"></span> Đánh dấu (${Object.values(s.flagged).filter(Boolean).length})</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded border border-[var(--border)] bg-[var(--background)] inline-block"></span> Chưa làm (${totalQ - answeredCount})</div>
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded border border-[var(--border)] bg-[var(--background)] inline-block"></span> Chưa xong (${totalQ - answeredCount})</div>
                 </div>
               </aside>
             </div>
           </div>
         `;
 
-        root.querySelectorAll(".option-card").forEach(btn => {
-          btn.addEventListener("click", () => {
-            s.answers[q.id] = Number(btn.dataset.opt);
-            render();
+        if (qType === "TN_1_LC") {
+          root.querySelectorAll(".option-card").forEach(btn => {
+            btn.addEventListener("click", () => {
+              s.answers[q.id] = Number(btn.dataset.opt);
+              render();
+            });
           });
-        });
+        } else if (qType === "TN_DS") {
+          root.querySelectorAll(".ds-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const cur = (s.answers[q.id] && typeof s.answers[q.id] === "object") ? { ...s.answers[q.id] } : {};
+              cur[Number(btn.dataset.dsIdx)] = btn.dataset.dsVal;
+              s.answers[q.id] = cur;
+              render();
+            });
+          });
+        } else {
+          const tln = root.querySelector("#inp-tln");
+          if (tln) {
+            tln.addEventListener("input", (e) => {
+              s.answers[q.id] = e.target.value;
+            });
+            tln.focus();
+          }
+        }
 
         root.querySelector("#btn-flag-q").addEventListener("click", () => {
           s.flagged[q.id] = !s.flagged[q.id];
@@ -1816,13 +2183,13 @@
         const s = state.session;
         if (!s) return;
         const total = s.exam.questions.length;
-        const answered = Object.keys(s.answers).length;
+        const answered = s.exam.questions.filter(q => isQuestionAnswered(q, s.answers[q.id])).length;
 
         if (!force && answered < total) {
           openModal(
             "Xác nhận nộp bài",
             `
-              <p class="text-sm">Bạn còn <strong class="text-[var(--warning)]">${total - answered} câu chưa trả lời</strong>. Bạn vẫn muốn nộp bài ngay chứ?</p>
+              <p class="text-sm">Bạn còn <strong class="text-[var(--warning)]">${total - answered} câu chưa hoàn thành</strong>. Bạn vẫn muốn nộp bài ngay chứ?</p>
               <div class="pt-3 flex justify-end gap-2">
                 <button id="confirm-cancel" class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer">Quay lại làm tiếp</button>
                 <button id="confirm-submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-95 cursor-pointer">Xác nhận nộp bài</button>
@@ -1838,11 +2205,7 @@
         }
 
         stopTimer();
-        let correctCount = 0;
-        for (const q of s.exam.questions) {
-          if (s.answers[q.id] === q.correct) correctCount++;
-        }
-        const score = total ? Number(((correctCount / total) * 10).toFixed(2)) : 0;
+        const bd = computeExamBreakdown(s.exam, s.answers);
         const durationSec = Math.max(1, s.totalSec - Math.max(0, s.remainingSec));
 
         const record = {
@@ -1853,12 +2216,20 @@
           className: s.className,
           examId: s.exam.id,
           examTitle: s.exam.title,
-          correctCount,
-          totalQuestions: total,
-          score,
+          correctCount: bd.correctCount,
+          totalQuestions: bd.totalQuestions,
+          p1Score: bd.p1,
+          p1Max: bd.p1Max,
+          p2Score: bd.p2,
+          p2Max: bd.p2Max,
+          p3Score: bd.p3,
+          p3Max: bd.p3Max,
+          rawTotal: bd.rawTotal,
+          rawMax: bd.rawMax,
+          score: bd.score10,
           durationSec,
           submittedAt: new Date().toISOString(),
-          answers: { ...s.answers }
+          answers: JSON.parse(JSON.stringify(s.answers))
         };
 
         state.results.unshift(record);
@@ -1879,13 +2250,14 @@
         if (!res) { state.studentStage = "setup"; render(); return; }
         const exam = getExamById(res.examId);
         const badge = scoreBadge(res.score);
-        const wrongCount = exam.questions.filter(q => res.answers[q.id] !== undefined && res.answers[q.id] !== q.correct).length;
-        const skippedCount = exam.questions.filter(q => res.answers[q.id] === undefined).length;
+        const bd = computeExamBreakdown(exam, res.answers || {});
+        const scoredList = exam.questions.map((q, idx) => ({ q, idx, sc: scoreQuestion(q, (res.answers || {})[q.id]) }));
+        const wrongCount = scoredList.filter(x => x.sc.status === "wrong" || x.sc.status === "partial").length;
+        const skippedCount = scoredList.filter(x => x.sc.status === "skipped").length;
 
-        const filteredQs = exam.questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
-          const isOk = res.answers[q.id] === q.correct;
-          if (state.reviewFilter === "wrong") return !isOk;
-          if (state.reviewFilter === "correct") return isOk;
+        const filteredQs = scoredList.filter(({ sc }) => {
+          if (state.reviewFilter === "wrong") return !sc.isFull;
+          if (state.reviewFilter === "correct") return sc.isFull;
           return true;
         });
 
@@ -1902,30 +2274,31 @@
                   <p class="text-xs text-[var(--muted-foreground)]">${escHtml(res.examTitle)} · Nộp lúc ${formatDateTime(res.submittedAt)}</p>
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3">
                   <div class="text-center px-5 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-                    <div class="text-3xl sm:text-4xl font-bold tabular-nums text-[var(--primary)]">${res.score.toFixed(2).replace(/\.00$/, "")}</div>
-                    <div class="text-xs text-[var(--muted-foreground)]">Điểm / 10</div>
+                    <div class="text-3xl sm:text-4xl font-bold tabular-nums text-[var(--primary)]">${Number(res.score).toFixed(2).replace(/\.00$/, "")}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Quy đổi / 10</div>
+                    ${bd.rawMax > 0 ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 tabular-nums">Thô: ${bd.rawTotal}/${bd.rawMax}đ</div>` : ""}
                   </div>
                 </div>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-[var(--border)]">
                 <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-xs text-[var(--muted-foreground)]">Số câu đúng</div>
-                  <div class="text-lg font-bold tabular-nums text-[var(--success)]">${res.correctCount}/${res.totalQuestions}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">P1 · TN 1 lựa chọn</div>
+                  <div class="text-base sm:text-lg font-bold tabular-nums">${bd.p1Max ? `${bd.p1}/${bd.p1Max}đ` : "—"}</div>
                 </div>
                 <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-xs text-[var(--muted-foreground)]">Số câu sai</div>
-                  <div class="text-lg font-bold tabular-nums text-[var(--error)]">${wrongCount}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">P2 · Đúng – Sai</div>
+                  <div class="text-base sm:text-lg font-bold tabular-nums">${bd.p2Max ? `${bd.p2}/${bd.p2Max}đ` : "—"}</div>
                 </div>
                 <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-xs text-[var(--muted-foreground)]">Bỏ trống</div>
-                  <div class="text-lg font-bold tabular-nums">${skippedCount}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">P3 · Trả lời ngắn</div>
+                  <div class="text-base sm:text-lg font-bold tabular-nums">${bd.p3Max ? `${bd.p3}/${bd.p3Max}đ` : "—"}</div>
                 </div>
                 <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
                   <div class="text-xs text-[var(--muted-foreground)]">Thời gian làm</div>
-                  <div class="text-lg font-bold tabular-nums">${formatDuration(res.durationSec)}</div>
+                  <div class="text-base sm:text-lg font-bold tabular-nums">${formatDuration(res.durationSec)}</div>
                 </div>
               </div>
 
@@ -1943,8 +2316,8 @@
                 <div class="flex items-center gap-1.5">
                   ${[
                     ["all", `Tất cả (${exam.questions.length})`],
-                    ["wrong", `Chưa đúng (${wrongCount + skippedCount})`],
-                    ["correct", `Đúng (${res.correctCount})`]
+                    ["wrong", `Chưa đạt tối đa (${wrongCount + skippedCount})`],
+                    ["correct", `Đúng hoàn toàn (${bd.correctCount})`]
                   ].map(([k, lbl]) => `
                     <button type="button" data-rev-filter="${k}" class="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
                       state.reviewFilter === k
@@ -1956,18 +2329,25 @@
               </div>
 
               <div class="space-y-3">
-                ${filteredQs.length ? filteredQs.map(({ q, idx }) => {
-                  const picked = res.answers[q.id];
-                  const isOk = picked === q.correct;
-                  return `
-                    <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-semibold">Câu ${idx + 1} · <span class="font-normal text-[var(--muted-foreground)]">${escHtml(q.topic)}</span></span>
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                          isOk ? "bg-[var(--success)]/15 text-[var(--success)]" : "bg-[var(--error)]/15 text-[var(--error)]"
-                        }">${isOk ? "Đúng" : picked === undefined ? "Chưa trả lời" : "Sai"}</span>
-                      </div>
-                      <div class="text-sm font-medium leading-relaxed">${renderMathText(q.text)}</div>
+                ${filteredQs.length ? filteredQs.map(({ q, idx, sc }) => {
+                  const qType = getQType(q);
+                  const picked = (res.answers || {})[q.id];
+                  const statusCls = sc.status === "correct"
+                    ? "bg-[var(--success)]/15 text-[var(--success)]"
+                    : sc.status === "partial"
+                    ? "bg-[var(--warning)]/15 text-[var(--warning)]"
+                    : "bg-[var(--error)]/15 text-[var(--error)]";
+                  const statusTxt = sc.status === "correct"
+                    ? `Đúng (+${sc.earned}đ)`
+                    : sc.status === "partial"
+                    ? `Đúng ${sc.hit}/4 ý (+${sc.earned}đ)`
+                    : sc.status === "skipped"
+                    ? "Bỏ trống (0đ)"
+                    : "Sai (0đ)";
+
+                  let bodyHtml = "";
+                  if (qType === "TN_1_LC") {
+                    bodyHtml = `
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
                         ${q.options.map((opt, oi) => {
                           const letter = String.fromCharCode(65 + oi);
@@ -1979,6 +2359,43 @@
                           return `<div class="px-2.5 py-1.5 rounded-lg border ${cls}"><strong>${letter}.</strong> ${renderMathText(opt)}</div>`;
                         }).join("")}
                       </div>
+                    `;
+                  } else if (qType === "TN_DS") {
+                    const key = normalizeDsArray(q.correct);
+                    const obj = (picked && typeof picked === "object") ? picked : {};
+                    bodyHtml = `
+                      <div class="space-y-1.5 text-xs">
+                        ${q.options.map((stmt, oi) => {
+                          const letter = String.fromCharCode(97 + oi);
+                          const u = obj[oi] || "—";
+                          const k = key[oi] || "Đ";
+                          const ok = u === k;
+                          return `
+                            <div class="px-2.5 py-1.5 rounded-lg border flex flex-wrap items-center justify-between gap-2 ${ok ? "border-[var(--success)]/60 bg-[var(--success)]/5" : "border-[var(--error)]/60 bg-[var(--error)]/5"}">
+                              <span><strong>${letter})</strong> ${renderMathText(stmt)}</span>
+                              <span class="shrink-0 font-semibold ${ok ? "text-[var(--success)]" : "text-[var(--error)]"}">Chọn: ${u} · ĐA: ${k}</span>
+                            </div>
+                          `;
+                        }).join("")}
+                      </div>
+                    `;
+                  } else {
+                    bodyHtml = `
+                      <div class="flex flex-wrap gap-3 text-xs">
+                        <span class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">Bạn nhập: <strong class="font-mono">${escHtml(picked || "—")}</strong></span>
+                        <span class="px-2.5 py-1.5 rounded-lg border border-[var(--success)] bg-[var(--success)]/10 text-[var(--success)]">Đáp án đúng: <strong class="font-mono">${escHtml(q.correct)}</strong></span>
+                      </div>
+                    `;
+                  }
+
+                  return `
+                    <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold">Câu ${idx + 1} · <span class="text-[var(--primary)]">${QUESTION_TYPE_LABELS[qType]}</span> · <span class="font-normal text-[var(--muted-foreground)]">${escHtml(q.topic)}</span></span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${statusTxt}</span>
+                      </div>
+                      <div class="text-sm font-medium leading-relaxed">${renderMathText(q.text)}</div>
+                      ${bodyHtml}
                       ${q.solution ? `
                         <div class="pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
                           <strong class="text-[var(--foreground)]">Lời giải:</strong> ${renderMathText(q.solution)}
@@ -2156,19 +2573,29 @@
       function showResultDetailModal(rec) {
         const exam = getExamById(rec.examId);
         const rows = exam.questions.map((q, idx) => {
-          const picked = rec.answers[q.id];
-          const ok = picked === q.correct;
+          const qType = getQType(q);
+          const picked = (rec.answers || {})[q.id];
+          const sc = scoreQuestion(q, picked);
+          let detail = "";
+          if (qType === "TN_1_LC") {
+            detail = `Chọn: <strong class="text-[var(--foreground)]">${picked === undefined ? "—" : String.fromCharCode(65 + picked)}</strong> · Đáp án đúng: <strong class="text-[var(--success)]">${String.fromCharCode(65 + q.correct)}</strong>`;
+          } else if (qType === "TN_DS") {
+            const key = normalizeDsArray(q.correct).join(",");
+            const u = (picked && typeof picked === "object") ? [0,1,2,3].map(i => picked[i] || "—").join(",") : "—";
+            detail = `Chọn: <strong class="text-[var(--foreground)]">${u}</strong> · Đáp án đúng: <strong class="text-[var(--success)]">${key}</strong>`;
+          } else {
+            detail = `Nhập: <strong class="text-[var(--foreground)] font-mono">${escHtml(picked || "—")}</strong> · Đáp án đúng: <strong class="text-[var(--success)] font-mono">${escHtml(q.correct)}</strong>`;
+          }
+          const badgeCls = sc.status === "correct" ? "text-[var(--success)]" : sc.status === "partial" ? "text-[var(--warning)]" : "text-[var(--error)]";
+          const badgeTxt = sc.status === "correct" ? `✓ Đúng (+${sc.earned}đ)` : sc.status === "partial" ? `~ ${sc.hit}/4 ý (+${sc.earned}đ)` : sc.status === "skipped" ? "Bỏ trống" : "✗ Sai";
           return `
             <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold">Câu ${idx + 1} (${escHtml(q.topic)})</span>
-                <span class="${ok ? "text-[var(--success)]" : "text-[var(--error)]"} font-semibold">${ok ? "✓ Đúng" : picked === undefined ? "Bỏ trống" : "✗ Sai"}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold">Câu ${idx + 1} · ${QUESTION_TYPE_LABELS[qType]} (${escHtml(q.topic)})</span>
+                <span class="${badgeCls} font-semibold">${badgeTxt}</span>
               </div>
               <div class="text-xs">${renderMathText(q.text)}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">
-                Chọn: <strong class="text-[var(--foreground)]">${picked === undefined ? "—" : String.fromCharCode(65 + picked)}</strong> ·
-                Đáp án đúng: <strong class="text-[var(--success)]">${String.fromCharCode(65 + q.correct)}</strong>
-              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${detail}</div>
             </div>
           `;
         }).join("");
@@ -2386,7 +2813,11 @@
           });
 
           const buildExportData = () => {
-            const headers = ["STT", "Mã HS", "Họ và tên", "Khối", "Lớp", "Đề ôn tập", "Số câu đúng", "Tổng câu", "Điểm (thang 10)", "Thời gian (giây)", "Ngày nộp"];
+            const headers = [
+              "STT", "Mã HS", "Họ và tên", "Khối", "Lớp", "Đề ôn tập",
+              "Điểm P1 (TN 1 LC)", "Điểm P2 (Đúng-Sai)", "Điểm P3 (Trả lời ngắn)",
+              "Tổng điểm (/10)", "Thời gian (giây)", "Ngày nộp"
+            ];
             const rows = filtered.map((r, i) => [
               i + 1,
               r.studentId,
@@ -2394,8 +2825,9 @@
               Number(r.grade),
               r.className,
               r.examTitle,
-              r.correctCount,
-              r.totalQuestions,
+              r.p1Score != null ? r.p1Score : "",
+              r.p2Score != null ? r.p2Score : "",
+              r.p3Score != null ? r.p3Score : "",
               r.score,
               r.durationSec,
               formatDateTime(r.submittedAt)
@@ -2441,72 +2873,155 @@
 
       function renderQuestionBankHtml() {
         const exam = getExamById(state.bankExamId);
+        const nt = state.newQType || "TN_1_LC";
+        const statusColor = state.sheetStatus === "synced"
+          ? "text-[var(--success)]"
+          : state.sheetStatus === "loading"
+          ? "text-[var(--primary)]"
+          : "text-[var(--warning)]";
+
         return `
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-            <!-- Existing Questions -->
-            <section class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold">Danh sách câu hỏi (${exam.questions.length})</h3>
-                <select id="bank-exam-select" class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
-                  ${state.exams.map(e => `<option value="${e.id}" ${e.id === exam.id ? "selected" : ""}>Khối ${e.grade} — ${escHtml(e.title)}</option>`).join("")}
-                </select>
+          <div class="space-y-4">
+            <!-- Google Sheet Live Sync Bar -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-semibold">Đồng bộ đề từ Google Sheet</h3>
+                  <span class="text-xs font-medium ${statusColor}">${escHtml(state.sheetMessage || "Chưa đồng bộ trực tiếp")}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  Tab <code class="text-[var(--code-foreground)]">NganHangDe</code> · Bật chia sẻ <strong>Bất kỳ ai có liên kết đều xem được</strong> trên Google Sheet để website tự động tải đề mới cho toàn bộ học sinh.
+                </p>
               </div>
-              <div class="space-y-3">
-                ${exam.questions.map((q, idx) => `
-                  <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-semibold">Câu ${idx + 1} · <span class="font-normal text-[var(--muted-foreground)]">${escHtml(q.topic)} (${escHtml(q.level)})</span></span>
-                      <button type="button" data-del-q="${q.id}" class="text-xs text-[var(--error)] hover:underline cursor-pointer">Xóa</button>
-                    </div>
-                    <div class="text-xs sm:text-sm font-medium">${renderMathText(q.text)}</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-[var(--muted-foreground)]">
-                      ${q.options.map((opt, oi) => `<div class="${oi === q.correct ? "text-[var(--success)] font-medium" : ""}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${renderMathText(opt)}</div>`).join("")}
-                    </div>
-                  </div>
-                `).join("")}
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <input id="inp-sheet-id" type="text" value="${escHtml(state.sheetId)}" placeholder="Google Sheet ID..."
+                  class="h-9 w-52 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono" />
+                <button id="btn-sync-sheet" type="button" class="h-9 px-3.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+                  ↻ Đồng bộ ngay
+                </button>
+                <a href="https://docs.google.com/spreadsheets/d/${encodeURIComponent(state.sheetId || DEFAULT_SHEET_ID)}/edit" target="_blank" rel="noopener"
+                  class="h-9 px-3 rounded-lg border border-[var(--border)] text-xs font-medium inline-flex items-center hover:bg-[var(--secondary)]">
+                  Mở Sheet ↗
+                </a>
               </div>
             </section>
 
-            <!-- Add Question Form -->
-            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-              <h3 class="text-sm font-semibold">Thêm câu hỏi mới (hỗ trợ LaTeX)</h3>
-              <form id="form-add-q" class="space-y-2.5 text-xs">
-                <div class="grid grid-cols-2 gap-2">
-                  <input id="nq-topic" placeholder="Chủ đề (VD: Tích phân)" required class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-                  <select id="nq-level" class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-                    <option value="Nhận biết">Nhận biết</option>
-                    <option value="Thông hiểu">Thông hiểu</option>
-                    <option value="Vận dụng">Vận dụng</option>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+              <!-- Existing Questions -->
+              <section class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-semibold">Danh sách câu hỏi (${exam.questions.length})</h3>
+                  <select id="bank-exam-select" class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                    ${state.exams.map(e => `<option value="${e.id}" ${e.id === exam.id ? "selected" : ""}>Khối ${e.grade} — ${escHtml(e.title)} ${e.source === "sheet" ? "(Sheet)" : ""}</option>`).join("")}
                   </select>
                 </div>
-                <div>
-                  <textarea id="nq-text" rows="3" required placeholder="Nội dung câu hỏi (dùng $...$ cho công thức LaTeX)" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></textarea>
-                  <div id="nq-preview" class="mt-1 p-2 rounded-lg bg-[var(--background)] border border-dashed border-[var(--border)] text-xs min-h-[32px] text-[var(--muted-foreground)]">Xem trước công thức...</div>
+                <div class="space-y-3">
+                  ${exam.questions.map((q, idx) => {
+                    const qt = getQType(q);
+                    let previewAns = "";
+                    if (qt === "TN_1_LC") {
+                      previewAns = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-[var(--muted-foreground)]">
+                        ${q.options.map((opt, oi) => `<div class="${oi === q.correct ? "text-[var(--success)] font-medium" : ""}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${renderMathText(opt)}</div>`).join("")}
+                      </div>`;
+                    } else if (qt === "TN_DS") {
+                      const keys = normalizeDsArray(q.correct);
+                      previewAns = `<div class="space-y-1 text-xs text-[var(--muted-foreground)]">
+                        ${q.options.map((st, oi) => `<div><strong>${String.fromCharCode(97 + oi)})</strong> ${renderMathText(st)} <span class="font-semibold text-[var(--primary)]">[${keys[oi] || "Đ"}]</span></div>`).join("")}
+                      </div>`;
+                    } else {
+                      previewAns = `<div class="text-xs">Đáp án chuẩn: <strong class="font-mono text-[var(--success)]">${escHtml(q.correct)}</strong></div>`;
+                    }
+                    return `
+                      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="text-xs font-semibold">Câu ${idx + 1} · <span class="text-[var(--primary)]">${QUESTION_TYPE_LABELS[qt]}</span> · <span class="font-normal text-[var(--muted-foreground)]">${escHtml(q.topic)} (${escHtml(q.level)}, ${getQPoints(q)}đ)</span></span>
+                          <button type="button" data-del-q="${q.id}" class="text-xs text-[var(--error)] hover:underline cursor-pointer">Xóa</button>
+                        </div>
+                        <div class="text-xs sm:text-sm font-medium">${renderMathText(q.text)}</div>
+                        ${previewAns}
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
-                <input id="nq-opt-0" required placeholder="Đáp án A" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-                <input id="nq-opt-1" required placeholder="Đáp án B" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-                <input id="nq-opt-2" required placeholder="Đáp án C" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-                <input id="nq-opt-3" required placeholder="Đáp án D" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-                <select id="nq-correct" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-                  <option value="0">Đáp án đúng: A</option>
-                  <option value="1">Đáp án đúng: B</option>
-                  <option value="2">Đáp án đúng: C</option>
-                  <option value="3">Đáp án đúng: D</option>
-                </select>
-                <textarea id="nq-sol" rows="2" placeholder="Lời giải chi tiết (tùy chọn, hỗ trợ LaTeX)" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></textarea>
-                <button type="submit" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
-                  + Thêm vào đề
-                </button>
-              </form>
-            </section>
+              </section>
+
+              <!-- Add Question Form -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm font-semibold">Thêm câu hỏi mới (3 dạng)</h3>
+                <form id="form-add-q" class="space-y-2.5 text-xs">
+                  <select id="nq-type" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium">
+                    <option value="TN_1_LC" ${nt === "TN_1_LC" ? "selected" : ""}>Phần I: Trắc nghiệm 1 lựa chọn (TN_1_LC)</option>
+                    <option value="TN_DS" ${nt === "TN_DS" ? "selected" : ""}>Phần II: Trắc nghiệm Đúng – Sai (TN_DS)</option>
+                    <option value="TN_TLN" ${nt === "TN_TLN" ? "selected" : ""}>Phần III: Trả lời ngắn (TN_TLN)</option>
+                  </select>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="nq-topic" placeholder="Chủ đề (VD: Tích phân)" required class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+                    <select id="nq-level" class="h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                      <option value="Nhận biết">Nhận biết</option>
+                      <option value="Thông hiểu">Thông hiểu</option>
+                      <option value="Vận dụng">Vận dụng</option>
+                    </select>
+                  </div>
+                  <div>
+                    <textarea id="nq-text" rows="3" required placeholder="Nội dung câu hỏi (dùng $...$ cho công thức LaTeX)" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></textarea>
+                    <div id="nq-preview" class="mt-1 p-2 rounded-lg bg-[var(--background)] border border-dashed border-[var(--border)] text-xs min-h-[32px] text-[var(--muted-foreground)]">Xem trước công thức...</div>
+                  </div>
+                  ${nt !== "TN_TLN" ? `
+                    <input id="nq-opt-0" required placeholder="${nt === "TN_DS" ? "Mệnh đề a)" : "Đáp án A"}" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+                    <input id="nq-opt-1" required placeholder="${nt === "TN_DS" ? "Mệnh đề b)" : "Đáp án B"}" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+                    <input id="nq-opt-2" required placeholder="${nt === "TN_DS" ? "Mệnh đề c)" : "Đáp án C"}" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+                    <input id="nq-opt-3" required placeholder="${nt === "TN_DS" ? "Mệnh đề d)" : "Đáp án D"}" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+                  ` : ""}
+                  ${nt === "TN_1_LC" ? `
+                    <select id="nq-correct" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                      <option value="0">Đáp án đúng: A</option>
+                      <option value="1">Đáp án đúng: B</option>
+                      <option value="2">Đáp án đúng: C</option>
+                      <option value="3">Đáp án đúng: D</option>
+                    </select>
+                  ` : nt === "TN_DS" ? `
+                    <input id="nq-correct-ds" required value="Đ,S,Đ,S" placeholder="VD: Đ,S,Đ,S" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono" />
+                  ` : `
+                    <input id="nq-correct-tln" required placeholder="Đáp án ngắn (VD: 8 hoặc 3.5)" class="w-full h-9 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono" />
+                  `}
+                  <textarea id="nq-sol" rows="2" placeholder="Lời giải chi tiết (tùy chọn, hỗ trợ LaTeX)" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></textarea>
+                  <button type="submit" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+                    + Thêm vào đề
+                  </button>
+                </form>
+              </section>
+            </div>
           </div>
         `;
       }
 
       function wireQuestionBankEvents(root) {
         const exam = getExamById(state.bankExamId);
+        const sheetInp = root.querySelector("#inp-sheet-id");
+        if (sheetInp) {
+          sheetInp.addEventListener("change", (e) => {
+            state.sheetId = e.target.value.trim();
+            saveJson(STORAGE_KEYS.sheetId, state.sheetId);
+          });
+        }
+        const syncBtn = root.querySelector("#btn-sync-sheet");
+        if (syncBtn) {
+          syncBtn.addEventListener("click", () => {
+            if (sheetInp) {
+              state.sheetId = sheetInp.value.trim();
+              saveJson(STORAGE_KEYS.sheetId, state.sheetId);
+            }
+            syncExamsFromGoogleSheet(true);
+          });
+        }
+
         root.querySelector("#bank-exam-select").addEventListener("change", (e) => {
           state.bankExamId = e.target.value;
+          render();
+        });
+
+        root.querySelector("#nq-type").addEventListener("change", (e) => {
+          state.newQType = e.target.value;
           render();
         });
 
@@ -2532,13 +3047,32 @@
 
         root.querySelector("#form-add-q").addEventListener("submit", (e) => {
           e.preventDefault();
+          const qType = root.querySelector("#nq-type").value;
+          let options = [];
+          let correct;
+          let points = 0.25;
+          if (qType === "TN_1_LC") {
+            options = [0, 1, 2, 3].map(i => root.querySelector(`#nq-opt-${i}`).value.trim());
+            correct = Number(root.querySelector("#nq-correct").value);
+            points = 0.25;
+          } else if (qType === "TN_DS") {
+            options = [0, 1, 2, 3].map(i => root.querySelector(`#nq-opt-${i}`).value.trim());
+            correct = normalizeDsArray(root.querySelector("#nq-correct-ds").value);
+            while (correct.length < 4) correct.push("Đ");
+            points = 1;
+          } else {
+            correct = root.querySelector("#nq-correct-tln").value.trim();
+            points = 0.5;
+          }
           const newQ = {
             id: "q-" + Date.now(),
+            type: qType,
             topic: root.querySelector("#nq-topic").value.trim(),
             level: root.querySelector("#nq-level").value,
+            points,
             text: textEl.value.trim(),
-            options: [0, 1, 2, 3].map(i => root.querySelector(`#nq-opt-${i}`).value.trim()),
-            correct: Number(root.querySelector("#nq-correct").value),
+            options,
+            correct,
             solution: root.querySelector("#nq-sol").value.trim()
           };
           exam.questions.push(newQ);
@@ -2589,7 +3123,7 @@
         const key = e.key.toUpperCase();
         const s = state.session;
         const q = s.exam.questions[s.currentIndex];
-        if (["A", "B", "C", "D"].includes(key)) {
+        if (getQType(q) === "TN_1_LC" && ["A", "B", "C", "D"].includes(key)) {
           s.answers[q.id] = key.charCodeAt(0) - 65;
           render();
         } else if (e.key === "ArrowRight" && s.currentIndex < s.exam.questions.length - 1) {
@@ -2601,8 +3135,9 @@
         }
       });
 
-      // Boot
+      // Boot & auto-attempt Google Sheet sync
       render();
+      syncExamsFromGoogleSheet(false);
     })();
   </script>
 </body>
